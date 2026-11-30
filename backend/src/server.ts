@@ -12,6 +12,7 @@ import guestRoutes from './routes/guestRoutes.js';
 import tableRoutes from './routes/tableRoutes.js';
 import { client } from './services/metrics.service.js';
 import { metricsMiddleware } from './middlewares/metricsMiddleware.js';
+import { httpLogger } from "./middlewares/httpLogger.js"; // ajuste a extensão se o projeto usar CommonJS/ESM
 
 if (!process.env.JWT_SECRET) {
   if (process.env.NODE_ENV === 'test') {
@@ -48,6 +49,7 @@ app.use('/api', weddingRoutes);
 app.use('/api', categoryRoutes);
 app.use('/api', guestRoutes);
 app.use('/api', tableRoutes);
+app.use(httpLogger);
 
 app.get('/api/status', async (req, res) => {
   try {
