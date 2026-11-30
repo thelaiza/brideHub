@@ -33,6 +33,13 @@ services:
       NODE_ENV: production
     volumes:
       - api-uploads:/app/uploads
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: sa-east-1
+        awslogs-group: /bridehub/api
+        awslogs-stream: api-prod
+        awslogs-create-group: "false"
 
   web:
     build:
