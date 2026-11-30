@@ -12,7 +12,7 @@ import guestRoutes from './routes/guestRoutes.js';
 import tableRoutes from './routes/tableRoutes.js';
 import { client } from './services/metrics.service.js';
 import { metricsMiddleware } from './middlewares/metricsMiddleware.js';
-import { httpLogger } from "./middlewares/httpLogger.js"; 
+import { httpLogger } from './middlewares/httpLogger.js';
 
 if (!process.env.JWT_SECRET) {
   if (process.env.NODE_ENV === 'test') {
@@ -39,6 +39,7 @@ app.disable('x-powered-by');
 app.use(cors({ origin: getAllowedOrigins() }));
 app.use(express.json({ limit: '1mb' }));
 app.use(metricsMiddleware);
+app.use(httpLogger);
 
 app.use('/api', authRoutes);
 app.use('/api', expenseRoutes);
@@ -49,7 +50,6 @@ app.use('/api', weddingRoutes);
 app.use('/api', categoryRoutes);
 app.use('/api', guestRoutes);
 app.use('/api', tableRoutes);
-app.use(httpLogger);
 
 app.get('/api/status', async (req, res) => {
   try {

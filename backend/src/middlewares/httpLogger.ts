@@ -11,6 +11,10 @@ function resolveLogLevel(statusCode: number): "error" | "warn" | "info" {
 }
 
 export function httpLogger(req: Request, res: Response, next: NextFunction) {
+  if (req.originalUrl.startsWith("/metrics")) {
+    return next();
+  }
+
   const start = process.hrtime.bigint();
 
   res.on("finish", () => {
