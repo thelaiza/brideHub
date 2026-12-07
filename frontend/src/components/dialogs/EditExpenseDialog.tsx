@@ -21,7 +21,12 @@ const toUiStatus = (apiStatus?: string): ExpenseUiStatus => (apiStatus === 'paid
 
 const toApiStatus = (uiStatus: ExpenseUiStatus): 'pending' | 'paid' => (uiStatus === 'Pago' ? 'paid' : 'pending');
 
-export const EditExpenseDialog: React.FC<EditExpenseDialogProps> = ({ isOpen, onClose, expense, onSave }) => {
+export const EditExpenseDialog: React.FC<EditExpenseDialogProps> = ({
+  isOpen,
+  onClose,
+  expense,
+  onSave,
+}) => {
   const [values, setValues] = useState<ExpenseFormValues>(EMPTY_EXPENSE_FORM);
   const [loading, setLoading] = useState(false);
   const { categories, vendors } = useExpenseFormOptions(isOpen);
@@ -38,13 +43,12 @@ export const EditExpenseDialog: React.FC<EditExpenseDialogProps> = ({ isOpen, on
     });
   }, [expense]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !expense) return null;
 
   const category = values.category || categories[0] || '';
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!expense) return;
 
     setLoading(true);
     try {

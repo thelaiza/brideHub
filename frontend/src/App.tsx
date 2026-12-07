@@ -78,27 +78,32 @@ export function App() {
     setResetToken(null);
   };
 
+  let content;
   if (resetToken) {
-    return <ResetPasswordPage token={resetToken} onBackToLogin={handleBackToLogin} />;
-  }
-
-  if (!isAuthenticated) {
-    return <LoginPage onLogin={handleLogin} />;
+    content = <ResetPasswordPage token={resetToken} onBackToLogin={handleBackToLogin} />;
+  } else if (!isAuthenticated) {
+    content = <LoginPage onLogin={handleLogin} />;
+  } else {
+    content = (
+      <AppShell
+        currentTab={currentTab}
+        onTabChange={handleTabChange}
+        onLogout={handleLogout}
+      >
+        {currentTab === 'dashboard' && <DashboardPage onNavigate={handleTabChange} />}
+        {currentTab === 'financeiro' && <FinanceiroPage />}
+        {currentTab === 'fornecedores' && <FornecedoresPage />}
+        {currentTab === 'tarefas' && <TarefasPage />}
+        {currentTab === 'convidados' && <ConvidadosPage />}
+        {currentTab === 'mesas' && <MesasPage />}
+      </AppShell>
+    );
   }
 
   return (
-    <AppShell 
-      currentTab={currentTab} 
-      onTabChange={handleTabChange}
-      onLogout={handleLogout}
-    >
-      {currentTab === 'dashboard' && <DashboardPage onNavigate={handleTabChange} />}
-      {currentTab === 'financeiro' && <FinanceiroPage />}
-      {currentTab === 'fornecedores' && <FornecedoresPage />}
-      {currentTab === 'tarefas' && <TarefasPage />}
-      {currentTab === 'convidados' && <ConvidadosPage />}
-      {currentTab === 'mesas' && <MesasPage />}
-    </AppShell>
+    <div className="min-h-screen w-full min-w-0">
+      {content}
+    </div>
   );
 }
 

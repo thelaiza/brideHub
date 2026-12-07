@@ -60,7 +60,11 @@ export const MesasPage: React.FC = () => {
   };
 
   const handleDeleteTable = async (table: WeddingTable) => {
-    if (!window.confirm(`Tem certeza que deseja excluir a "${table.name}"? Os convidados dela voltarão para "Sem mesa".`)) {
+    if (
+      !window.confirm(
+        `Tem certeza que deseja excluir a "${table.name}"? Os convidados dela voltarão para "Sem mesa".`
+      )
+    ) {
       return;
     }
 
@@ -111,20 +115,20 @@ export const MesasPage: React.FC = () => {
 
   const renderTablesContent = () => {
     if (loading) {
-      return <div className="py-12 text-center text-muted-foreground">Carregando mesas...</div>;
+      return <div className="py-12 text-center text-sm text-muted-foreground">Carregando mesas...</div>;
     }
 
     if (loadError) {
       return (
         <div
           role="alert"
-          className="bg-card rounded-3xl border border-red-200 shadow-sm p-10 flex flex-col items-center justify-center text-center"
+          className="flex flex-col items-center justify-center rounded-3xl border border-red-200 bg-card p-6 text-center shadow-sm sm:p-10"
         >
           <p className="text-sm font-semibold text-red-700">{loadError}</p>
           <button
             type="button"
             onClick={() => void fetchData()}
-            className="mt-4 px-4 py-2 rounded-2xl border border-border bg-muted/50 hover:bg-muted text-xs font-semibold text-foreground inline-flex items-center gap-2 transition-colors cursor-pointer"
+            className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-2xl border border-border bg-muted/50 px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
           >
             <RefreshCw size={14} /> Tentar novamente
           </button>
@@ -134,17 +138,18 @@ export const MesasPage: React.FC = () => {
 
     if (tables.length === 0) {
       return (
-        <div className="bg-card rounded-3xl border border-border shadow-sm p-12 flex flex-col items-center justify-center text-center">
-          <div className="size-12 rounded-2xl bg-primary/10 text-primary grid place-items-center mb-4">
+        <div className="flex flex-col items-center justify-center rounded-3xl border border-border bg-card p-6 text-center shadow-sm sm:p-12">
+          <div className="mb-4 grid size-12 place-items-center rounded-2xl bg-primary/10 text-primary">
             <Armchair size={22} />
           </div>
-          <h4 className="text-xl font-bold text-foreground font-display">Comece o mapa de mesas</h4>
-          <p className="text-sm text-muted-foreground max-w-md mt-2">
+          <h4 className="font-display text-xl font-bold text-foreground">Comece o mapa de mesas</h4>
+          <p className="mt-2 max-w-md text-sm text-muted-foreground">
             Crie sua primeira mesa e depois escolha os convidados cadastrados que ficarão nela. Não há limite de pessoas por mesa.
           </p>
           <button
+            type="button"
             onClick={() => setIsNewTableOpen(true)}
-            className="mt-6 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-2.5 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 transition-all cursor-pointer text-sm"
+            className="mt-6 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 sm:w-auto"
           >
             <Plus size={16} /> Criar primeira mesa
           </button>
@@ -158,25 +163,25 @@ export const MesasPage: React.FC = () => {
           <span className="text-xs text-muted-foreground">
             Cada convidado pode participar de apenas uma mesa.
           </span>
-          <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full">
+          <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             Sem limite de lugares
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {tables.map((table) => (
             <div
               key={table.id}
-              className="bg-card p-6 rounded-3xl border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-5"
+              className="flex min-w-0 flex-col justify-between gap-5 rounded-3xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-6"
             >
-              <div>
+              <div className="min-w-0">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="size-10 rounded-2xl bg-primary/10 text-primary grid place-items-center shrink-0">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="grid size-10 shrink-0 place-items-center rounded-2xl bg-primary/10 text-primary">
                       <Armchair size={18} />
                     </div>
-                    <div>
-                      <h4 className="text-lg font-bold text-foreground">{table.name}</h4>
+                    <div className="min-w-0">
+                      <h4 className="truncate text-lg font-bold text-foreground">{table.name}</h4>
                       <span className="text-xs text-muted-foreground">
                         {table.guests.length}{' '}
                         {table.guests.length === 1 ? 'convidado' : 'convidados'}
@@ -185,8 +190,9 @@ export const MesasPage: React.FC = () => {
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => void handleDeleteTable(table)}
-                    className="p-2 rounded-xl text-muted-foreground hover:text-red-500 hover:bg-muted transition-colors cursor-pointer"
+                    className="shrink-0 cursor-pointer rounded-xl p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-red-500"
                     title="Excluir mesa"
                   >
                     <Trash2 size={16} />
@@ -195,9 +201,9 @@ export const MesasPage: React.FC = () => {
 
                 {table.guests.length === 0 ? (
                   <div className="mt-5 rounded-2xl border border-dashed border-border bg-muted/30 p-6 text-center">
-                    <Users size={20} className="mx-auto text-muted-foreground mb-1.5" />
+                    <Users size={20} className="mx-auto mb-1.5 text-muted-foreground" />
                     <div className="text-xs font-semibold text-foreground">Mesa vazia</div>
-                    <div className="text-xs text-muted-foreground mt-0.5">
+                    <div className="mt-0.5 text-xs text-muted-foreground">
                       Adicione o primeiro convidado
                     </div>
                   </div>
@@ -206,20 +212,21 @@ export const MesasPage: React.FC = () => {
                     {table.guests.map((guest) => (
                       <li
                         key={guest.id}
-                        className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-muted/40 border border-border/60"
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-border/60 bg-muted/40 px-3.5 py-2.5"
                       >
                         <div className="min-w-0">
-                          <div className="text-sm font-semibold text-foreground truncate">
+                          <div className="truncate text-sm font-semibold text-foreground">
                             {guest.name}
                           </div>
-                          <div className="text-xs text-muted-foreground truncate">
+                          <div className="truncate text-xs text-muted-foreground">
                             {guest.group}
                           </div>
                         </div>
                         <button
+                          type="button"
                           onClick={() => void handleRemoveGuestFromTable(table.id, guest.id)}
                           title={`Remover ${guest.name} da ${table.name}`}
-                          className="p-1.5 rounded-xl text-muted-foreground hover:text-red-500 hover:bg-muted transition-colors cursor-pointer shrink-0"
+                          className="shrink-0 cursor-pointer rounded-xl p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-red-500"
                         >
                           <X size={15} />
                         </button>
@@ -230,8 +237,9 @@ export const MesasPage: React.FC = () => {
               </div>
 
               <button
+                type="button"
                 onClick={() => setSelectedTableForGuest(table)}
-                className="w-full py-2.5 px-4 rounded-2xl bg-primary/10 hover:bg-primary/20 text-primary font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary/10 px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
               >
                 <UserPlus size={15} /> Adicionar convidado
               </button>
@@ -243,17 +251,18 @@ export const MesasPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight text-foreground font-display">Mesas</h3>
-          <p className="text-sm text-muted-foreground mt-1">
+    <div className="min-w-0 space-y-5 sm:space-y-8 animate-fade-in">
+      <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">Mesas</h3>
+          <p className="mt-1 text-sm text-muted-foreground">
             Monte o mapa de assentos e saiba exatamente onde cada convidado ficará.
           </p>
         </div>
         <button
+          type="button"
           onClick={() => setIsNewTableOpen(true)}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 transition-all cursor-pointer text-sm"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 sm:w-auto"
         >
           <Plus size={18} /> Nova mesa
         </button>
@@ -268,30 +277,30 @@ export const MesasPage: React.FC = () => {
         </div>
       )}
 
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-card p-5 rounded-3xl border border-border shadow-sm">
+      <section className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <Armchair size={14} /> Mesas
           </div>
-          <div className="font-display text-3xl mt-2 tabular-nums text-foreground">
+          <div className="mt-2 font-display text-2xl tabular-nums text-foreground sm:text-3xl">
             {tables.length}
           </div>
         </div>
 
-        <div className="bg-card p-5 rounded-3xl border border-border shadow-sm">
+        <div className="min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <Users size={14} /> Alocados
           </div>
-          <div className="font-display text-3xl mt-2 tabular-nums text-foreground">
+          <div className="mt-2 font-display text-2xl tabular-nums text-foreground sm:text-3xl">
             {seatedCount}
           </div>
         </div>
 
-        <div className="bg-card p-5 rounded-3xl border border-border shadow-sm">
+        <div className="min-w-0 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <UserPlus size={14} /> Sem mesa
           </div>
-          <div className="font-display text-3xl mt-2 tabular-nums text-foreground">
+          <div className="mt-2 font-display text-2xl tabular-nums text-foreground sm:text-3xl">
             {unseatedGuests.length}
           </div>
         </div>
@@ -300,9 +309,9 @@ export const MesasPage: React.FC = () => {
       {renderTablesContent()}
 
       {!loading && !loadError && guests.length > 0 && (
-        <section className="bg-card p-6 rounded-3xl border border-border shadow-sm space-y-4">
+        <section className="min-w-0 space-y-4 rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-base font-bold text-foreground font-display">
+            <h4 className="font-display text-base font-bold text-foreground">
               Convidados sem mesa
             </h4>
             <span className="text-xs text-muted-foreground">
@@ -319,10 +328,10 @@ export const MesasPage: React.FC = () => {
               {unseatedGuests.map((guest) => (
                 <span
                   key={guest.id}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-muted/50 border border-border text-xs text-foreground"
+                  className="inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3.5 py-1.5 text-xs text-foreground"
                 >
-                  <span className="font-semibold">{guest.name}</span>
-                  <span className="text-muted-foreground">· {guest.group}</span>
+                  <span className="truncate font-semibold">{guest.name}</span>
+                  <span className="shrink-0 text-muted-foreground">· {guest.group}</span>
                 </span>
               ))}
             </div>

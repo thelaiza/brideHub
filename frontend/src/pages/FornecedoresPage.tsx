@@ -88,15 +88,15 @@ export const FornecedoresPage: React.FC = () => {
 
   const renderVendorListContent = () => {
     if (loading) {
-      return <div className="py-12 text-center text-muted-foreground">Carregando fornecedores...</div>;
+      return <div className="py-12 text-center text-sm text-muted-foreground">Carregando fornecedores...</div>;
     }
 
     if (filteredVendors.length === 0) {
-      return <div className="py-12 text-center text-muted-foreground">Nenhum fornecedor encontrado.</div>;
+      return <div className="py-12 text-center text-sm text-muted-foreground">Nenhum fornecedor encontrado.</div>;
     }
 
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filteredVendors.map((vendor) => {
           const linkedExpenses = vendor.expenses || [];
           const totalExpenses = linkedExpenses.length;
@@ -107,18 +107,18 @@ export const FornecedoresPage: React.FC = () => {
           return (
             <div
               key={vendor.id}
-              className="bg-card p-6 rounded-3xl border border-border shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="flex min-w-0 flex-col justify-between rounded-3xl border border-border bg-card p-4 shadow-sm transition-shadow hover:shadow-md sm:p-6"
             >
-              <div>
-                <div className="flex justify-between items-start gap-2 mb-3">
-                  <div>
-                    <span className="text-xs font-semibold text-primary uppercase tracking-wider">
+              <div className="min-w-0">
+                <div className="mb-3 flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="block truncate text-xs font-semibold uppercase tracking-wider text-primary">
                       {vendor.category}
                     </span>
-                    <h4 className="text-lg font-bold text-foreground mt-0.5">{vendor.name}</h4>
+                    <h4 className="mt-0.5 break-words text-lg font-bold text-foreground">{vendor.name}</h4>
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold ${
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
                       vendor.status === 'Contratado'
                         ? 'bg-emerald-50 text-emerald-700'
                         : 'bg-amber-50 text-amber-700'
@@ -129,22 +129,22 @@ export const FornecedoresPage: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="space-y-2 mt-4 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <Phone size={14} className="text-muted-foreground" />
-                    <span>{vendor.phone || 'Não informado'}</span>
+                <div className="mt-4 space-y-2 text-sm text-muted-foreground">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Phone size={14} className="shrink-0 text-muted-foreground" />
+                    <span className="truncate">{vendor.phone || 'Não informado'}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Mail size={14} className="text-muted-foreground" />
-                    <span>{vendor.email || 'E-mail não informado'}</span>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <Mail size={14} className="shrink-0 text-muted-foreground" />
+                    <span className="truncate">{vendor.email || 'E-mail não informado'}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin size={14} className="text-muted-foreground" />
-                    <span>Joinville, SC</span>
+                  <div className="flex min-w-0 items-center gap-2">
+                    <MapPin size={14} className="shrink-0 text-muted-foreground" />
+                    <span className="truncate">Joinville, SC</span>
                   </div>
-                  <div className="flex items-center gap-2 pt-1 text-xs font-medium text-foreground/80">
-                    <Receipt size={14} className="text-primary shrink-0" />
-                    <span>
+                  <div className="flex min-w-0 items-center gap-2 pt-1 text-xs font-medium text-foreground/80">
+                    <Receipt size={14} className="shrink-0 text-primary" />
+                    <span className="truncate">
                       {totalExpenses === 0
                         ? 'Nenhuma despesa vinculada'
                         : `${expensesLabel} · ${paidLabel}`}
@@ -153,26 +153,28 @@ export const FornecedoresPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
-                <div>
-                  <span className="text-xs text-muted-foreground block">
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
+                <div className="min-w-0">
+                  <span className="block text-xs text-muted-foreground">
                     {vendor.status === 'Contratado' ? 'Custo Total' : 'Custo Previsto'}
                   </span>
-                  <span className="text-base font-bold text-foreground">
+                  <span className="truncate text-base font-bold text-foreground">
                     R$ {Number(vendor.cost || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                   <button
+                    type="button"
                     onClick={() => setEditingVendor(vendor)}
-                    className="p-2 rounded-xl text-muted-foreground hover:text-primary hover:bg-muted transition-colors cursor-pointer"
+                    className="cursor-pointer rounded-xl p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
                     title="Editar fornecedor"
                   >
                     <Pencil size={16} />
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleDeleteVendor(vendor.id)}
-                    className="p-2 rounded-xl text-muted-foreground hover:text-red-500 hover:bg-muted transition-colors cursor-pointer"
+                    className="cursor-pointer rounded-xl p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-red-500"
                     title="Excluir fornecedor"
                   >
                     <Trash2 size={16} />
@@ -187,42 +189,43 @@ export const FornecedoresPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight text-foreground font-display">
+    <div className="min-w-0 space-y-5 sm:space-y-8 animate-fade-in">
+      <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
             Gestão de Fornecedores
           </h3>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="mt-1 text-sm text-muted-foreground">
             Acompanhe contratos, orçamentos e meios de contato dos parceiros do casamento.
           </p>
         </div>
         <button
+          type="button"
           onClick={() => setIsVendorOpen(true)}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 transition-all cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 sm:w-auto"
         >
           <Plus size={18} /> Novo Fornecedor
         </button>
       </div>
 
-      <div className="bg-card p-4 rounded-3xl border border-border shadow-sm flex flex-col md:flex-row items-center gap-4">
-        <div className="relative w-full">
+      <div className="flex min-w-0 flex-col items-stretch gap-3 rounded-3xl border border-border bg-card p-3.5 shadow-sm sm:gap-4 sm:p-4 md:flex-row md:items-center">
+        <div className="relative min-w-0 flex-1">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nome do fornecedor ou categoria (ex: Buffet, Fotógrafo)..."
-            className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring transition-colors text-foreground"
+            className="w-full rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground transition-colors focus:border-ring focus:outline-none"
           />
         </div>
 
-        <div className="relative w-full md:w-72">
+        <div className="relative w-full shrink-0 md:w-72">
           <Filter className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring transition-colors text-foreground appearance-none cursor-pointer"
+            className="w-full cursor-pointer appearance-none rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground transition-colors focus:border-ring focus:outline-none"
           >
             <option value="Todas" className="bg-card text-foreground">
               Todas as Categorias

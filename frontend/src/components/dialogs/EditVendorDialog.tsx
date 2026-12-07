@@ -22,7 +22,8 @@ export const EditVendorDialog: React.FC<EditVendorDialogProps> = ({ isOpen, onCl
 
   useEffect(() => {
     if (isOpen) {
-      api.get('/api/categories')
+      api
+        .get('/api/categories')
         .then((res) => {
           const list: string[] = res.data || [];
           setCategories(list);
@@ -43,11 +44,10 @@ export const EditVendorDialog: React.FC<EditVendorDialogProps> = ({ isOpen, onCl
     }
   }, [vendor]);
 
-  if (!isOpen) return null;
+  if (!isOpen || !vendor) return null;
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!vendor) return;
 
     setLoading(true);
     try {
@@ -70,55 +70,63 @@ export const EditVendorDialog: React.FC<EditVendorDialogProps> = ({ isOpen, onCl
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-      <div className="bg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-border space-y-6">
-        <div className="flex justify-between items-center">
-          <h3 className="text-xl font-bold text-foreground font-display">Editar Fornecedor</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4 animate-fade-in">
+      <div className="my-auto max-h-[90dvh] w-full max-w-md min-w-0 space-y-4 overflow-y-auto rounded-3xl border border-border bg-card p-4 shadow-2xl sm:space-y-6 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
+            Editar Fornecedor
+          </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="p-2 rounded-full hover:bg-muted text-muted-foreground transition-colors cursor-pointer"
+            className="shrink-0 cursor-pointer rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted"
           >
             <X size={20} />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="edit-vendor-name"
-              className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               Nome do Fornecedor / Empresa
             </label>
             <div className="relative">
-              <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+              <User
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={16}
+              />
               <input
                 id="edit-vendor-name"
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground focus:border-ring focus:outline-none"
               />
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="edit-vendor-category"
-              className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               Categoria
             </label>
             <div className="relative">
-              <Tag className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+              <Tag
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={16}
+              />
               <select
                 id="edit-vendor-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground cursor-pointer"
+                className="w-full min-w-0 cursor-pointer rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground focus:border-ring focus:outline-none"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat} className="bg-card text-foreground">
@@ -129,98 +137,115 @@ export const EditVendorDialog: React.FC<EditVendorDialogProps> = ({ isOpen, onCl
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
               <label
                 htmlFor="edit-vendor-phone"
-                className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Telefone
               </label>
               <div className="relative">
-                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+                <Phone
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={16}
+                />
                 <input
                   id="edit-vendor-phone"
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                  className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="edit-vendor-cost"
-                className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+                className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Custo (R$)
               </label>
               <div className="relative">
-                <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+                <DollarSign
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={16}
+                />
                 <input
                   id="edit-vendor-cost"
                   type="number"
                   step="0.01"
                   value={cost}
                   onChange={(e) => setCost(e.target.value)}
-                  className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                  className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground focus:border-ring focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="edit-vendor-email"
-              className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               E-mail
             </label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+              <Mail
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={16}
+              />
               <input
                 id="edit-vendor-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="contato@fornecedor.com"
-                className="w-full pl-11 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 py-2.5 pl-11 pr-4 text-sm text-foreground focus:border-ring focus:outline-none"
               />
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="edit-vendor-status"
-              className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               Status do Contrato
             </label>
             <select
               id="edit-vendor-status"
               value={status}
-              onChange={(e) => setStatus(e.target.value as 'Contratado' | 'Orçamento' | 'Pesquisando')}
-              className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground cursor-pointer"
+              onChange={(e) =>
+                setStatus(e.target.value as 'Contratado' | 'Orçamento' | 'Pesquisando')
+              }
+              className="w-full min-w-0 cursor-pointer rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
             >
-              <option value="Pesquisando" className="bg-card text-foreground">Pesquisando</option>
-              <option value="Orçamento" className="bg-card text-foreground">Orçamento</option>
-              <option value="Contratado" className="bg-card text-foreground">Contratado</option>
+              <option value="Pesquisando" className="bg-card text-foreground">
+                Pesquisando
+              </option>
+              <option value="Orçamento" className="bg-card text-foreground">
+                Orçamento
+              </option>
+              <option value="Contratado" className="bg-card text-foreground">
+                Contratado
+              </option>
             </select>
           </div>
 
-          <div className="pt-4 flex gap-3 justify-end">
+          <div className="flex flex-col-reverse gap-2.5 pt-4 sm:flex-row sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-2xl border border-border text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              className="w-full cursor-pointer rounded-2xl border border-border px-5 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground sm:w-auto"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary/90 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full cursor-pointer rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 disabled:opacity-50 sm:w-auto"
             >
               {loading ? 'Salvando...' : 'Salvar Alterações'}
             </button>

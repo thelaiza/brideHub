@@ -31,11 +31,13 @@ export const useExpenseFormOptions = (isOpen: boolean) => {
   useEffect(() => {
     if (!isOpen) return;
 
-    api.get('/api/categories')
+    api
+      .get('/api/categories')
       .then((res) => setCategories(res.data || []))
       .catch((err) => console.error('Erro ao carregar categorias:', err));
 
-    api.get('/api/vendors')
+    api
+      .get('/api/vendors')
       .then((res) => setVendors(res.data || []))
       .catch((err) => console.error('Erro ao carregar fornecedores:', err));
   }, [isOpen]);
@@ -60,15 +62,15 @@ export const ExpenseDialogShell: React.FC<ExpenseDialogShellProps> = ({
   onSubmit,
   children,
 }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-    <div className="bg-card rounded-3xl max-w-md w-full p-6 shadow-2xl border border-border space-y-6">
-      <div className="flex justify-between items-center">
-        <h3 className="text-xl font-bold text-foreground font-display">{title}</h3>
+  <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4 animate-fade-in">
+    <div className="my-auto max-h-[90dvh] w-full max-w-md min-w-0 space-y-4 overflow-y-auto rounded-3xl border border-border bg-card p-4 shadow-2xl sm:space-y-6 sm:p-6">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">{title}</h3>
         <button
           type="button"
           onClick={onClose}
           aria-label="Fechar modal"
-          className="p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          className="shrink-0 cursor-pointer rounded-full p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
           <X size={20} />
         </button>
@@ -77,18 +79,18 @@ export const ExpenseDialogShell: React.FC<ExpenseDialogShellProps> = ({
       <form onSubmit={onSubmit} className="space-y-4">
         {children}
 
-        <div className="pt-4 flex gap-3 justify-end">
+        <div className="flex flex-col-reverse gap-2.5 pt-4 sm:flex-row sm:justify-end sm:gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-2xl border border-border text-sm font-semibold text-foreground hover:bg-muted transition-colors cursor-pointer"
+            className="w-full cursor-pointer rounded-2xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted sm:w-auto"
           >
             Cancelar
           </button>
           <button
             type="submit"
             disabled={loading}
-            className="px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-lg shadow-primary/20 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full cursor-pointer rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 disabled:opacity-50 sm:w-auto"
           >
             {loading ? 'Salvando...' : submitLabel}
           </button>
@@ -99,7 +101,7 @@ export const ExpenseDialogShell: React.FC<ExpenseDialogShellProps> = ({
 );
 
 const CONTROL_BASE =
-  'w-full pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm text-foreground focus:outline-none focus:border-ring';
+  'w-full min-w-0 pr-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm text-foreground focus:outline-none focus:border-ring';
 const WITH_ICON = `${CONTROL_BASE} pl-11`;
 const SELECT_WITH_ICON = `${WITH_ICON} cursor-pointer`;
 const SELECT_NO_ICON = `${CONTROL_BASE} pl-4 cursor-pointer`;
@@ -113,16 +115,19 @@ interface FieldProps {
 }
 
 const Field: React.FC<FieldProps> = ({ id, label, icon: Icon, children }) => (
-  <div>
+  <div className="min-w-0">
     <label
       htmlFor={id}
-      className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1.5"
+      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
     >
       {label}
     </label>
-    <div className="relative">
+    <div className="relative min-w-0">
       {Icon && (
-        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+        <Icon
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+          size={16}
+        />
       )}
       {children}
     </div>
@@ -195,7 +200,7 @@ export const ExpenseFormFields: React.FC<ExpenseFormFieldsProps> = ({
         </select>
       </Field>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field id={id('amount')} label="Valor (R$)" icon={DollarSign}>
           <input
             id={id('amount')}

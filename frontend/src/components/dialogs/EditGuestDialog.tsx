@@ -8,7 +8,13 @@ interface Props {
   onSave: (guest: Guest) => void;
 }
 
-const GUEST_GROUPS: GuestGroup[] = ['Família da noiva', 'Família do noivo', 'Amigos', 'Padrinhos', 'Fornecedores'];
+const GUEST_GROUPS: GuestGroup[] = [
+  'Família da noiva',
+  'Família do noivo',
+  'Amigos',
+  'Padrinhos',
+  'Fornecedores',
+];
 
 export const EditGuestDialog: React.FC<Props> = ({ isOpen, onClose, guest, onSave }) => {
   const [name, setName] = useState('');
@@ -36,42 +42,63 @@ export const EditGuestDialog: React.FC<Props> = ({ isOpen, onClose, guest, onSav
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-      <div className="bg-card w-full max-w-lg p-6 rounded-3xl border border-border shadow-xl space-y-6">
-        <h3 className="text-xl font-bold font-display text-foreground">Editar Convidado</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-3 backdrop-blur-sm sm:p-4 animate-fade-in">
+      <div className="my-auto max-h-[90dvh] w-full max-w-lg min-w-0 space-y-4 overflow-y-auto rounded-3xl border border-border bg-card p-4 shadow-xl sm:space-y-6 sm:p-6">
+        <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
+          Editar Convidado
+        </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="edit-guest-name" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Nome</label>
-            <input 
+          <div className="min-w-0">
+            <label
+              htmlFor="edit-guest-name"
+              className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+            >
+              Nome
+            </label>
+            <input
               id="edit-guest-name"
-              type="text" 
-              required 
+              type="text"
+              required
               maxLength={80}
-              value={name} 
+              value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+              className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="edit-guest-group" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Grupo</label>
-              <select 
-                id="edit-guest-group"
-                value={group} 
-                onChange={(e) => setGroup(e.target.value as GuestGroup)}
-                className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label
+                htmlFor="edit-guest-group"
+                className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
-                {GUEST_GROUPS.map((g) => <option key={g} value={g}>{g}</option>)}
+                Grupo
+              </label>
+              <select
+                id="edit-guest-group"
+                value={group}
+                onChange={(e) => setGroup(e.target.value as GuestGroup)}
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
+              >
+                {GUEST_GROUPS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
               </select>
             </div>
-            <div>
-              <label htmlFor="edit-guest-status" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Status (RSVP)</label>
-              <select 
+            <div className="min-w-0">
+              <label
+                htmlFor="edit-guest-status"
+                className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+              >
+                Status (RSVP)
+              </label>
+              <select
                 id="edit-guest-status"
-                value={status} 
+                value={status}
                 onChange={(e) => setStatus(e.target.value as GuestStatus)}
-                className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
               >
                 <option value="Pendente">Pendente</option>
                 <option value="Confirmado">Confirmado</option>
@@ -80,42 +107,52 @@ export const EditGuestDialog: React.FC<Props> = ({ isOpen, onClose, guest, onSav
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label htmlFor="edit-guest-email" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">E-mail</label>
-              <input 
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="min-w-0">
+              <label
+                htmlFor="edit-guest-email"
+                className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+              >
+                E-mail
+              </label>
+              <input
                 id="edit-guest-email"
-                type="email" 
+                type="email"
                 maxLength={120}
-                value={email} 
+                value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
               />
             </div>
-            <div>
-              <label htmlFor="edit-guest-phone" className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Telefone / WhatsApp</label>
-              <input 
+            <div className="min-w-0">
+              <label
+                htmlFor="edit-guest-phone"
+                className="mb-1 block text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+              >
+                Telefone / WhatsApp
+              </label>
+              <input
                 id="edit-guest-phone"
-                type="text" 
+                type="text"
                 maxLength={30}
-                value={phone} 
+                value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-2.5 bg-muted/50 border border-border rounded-2xl text-sm focus:outline-none focus:border-ring text-foreground"
+                className="w-full min-w-0 rounded-2xl border border-border bg-muted/50 px-3.5 py-2.5 text-sm text-foreground focus:border-ring focus:outline-none sm:px-4"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-border">
-            <button 
-              type="button" 
+          <div className="flex flex-col-reverse gap-2.5 border-t border-border pt-4 sm:flex-row sm:justify-end sm:gap-3">
+            <button
+              type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-2xl text-sm font-semibold border border-border text-foreground hover:bg-muted transition cursor-pointer"
+              className="w-full cursor-pointer rounded-2xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted sm:w-auto"
             >
               Cancelar
             </button>
-            <button 
+            <button
               type="submit"
-              className="px-5 py-2.5 rounded-2xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition shadow-md shadow-primary/20 cursor-pointer"
+              className="w-full cursor-pointer rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 transition hover:bg-primary/90 sm:w-auto"
             >
               Salvar
             </button>
