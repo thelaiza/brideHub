@@ -19,47 +19,53 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange, onLog
   ];
 
   return (
-    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col">
-      <div className="p-6 border-b border-slate-100 flex items-center gap-3">
-        <img src={logoBrideHub} alt="BrideHub Logo" className="w-15 h-15 object-contain" />
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 leading-none">
+    <div className="flex h-full w-full flex-col border-r border-slate-200 bg-white">
+      <div className="flex items-center gap-3 border-b border-slate-100 p-4 sm:p-6">
+        <img
+          src={logoBrideHub}
+          alt="BrideHub Logo"
+          className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
+        />
+        <div className="min-w-0">
+          <h1 className="truncate text-xl font-bold leading-none tracking-tight text-slate-900">
             BrideHub
           </h1>
-          <p className="text-xs text-slate-500 mt-1">Planejamento Inteligente</p>
+          <p className="mt-1 truncate text-xs text-slate-500">Planejamento Inteligente</p>
         </div>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1">
+      <nav className="flex-1 space-y-1 overflow-y-auto p-3 sm:p-4">
         {menuItems.map((item) => {
           const Icon = item.icon;
           const isActive = currentTab === item.id;
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => onTabChange(item.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+              className={`flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-colors sm:px-4 sm:py-3 ${
                 isActive
-                  ? 'bg-rose-50 text-rose-600 font-semibold'
+                  ? 'bg-rose-50 font-semibold text-rose-600'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               }`}
             >
-              <Icon size={18} />
-              {item.label}
+              <Icon size={18} className="shrink-0" />
+              <span className="truncate">{item.label}</span>
             </button>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-100">
+      <div className="border-t border-slate-100 p-3 sm:p-4">
         <button
+          type="button"
           onClick={onLogout}
-          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer"
+          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600 sm:px-4 sm:py-3"
         >
-          <LogOut size={18} />
-          Sair
+          <LogOut size={18} className="shrink-0" />
+          <span className="truncate">Sair</span>
         </button>
       </div>
-    </aside>
+    </div>
   );
 };

@@ -60,117 +60,160 @@ export const EditWeddingDialog: React.FC<EditWeddingDialogProps> = ({ children, 
 
   return (
     <>
-      <button 
-        type="button" 
-        onClick={() => setIsOpen(true)} 
-        className="inline-block cursor-pointer bg-transparent border-none p-0 text-left"
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="inline-flex w-full cursor-pointer items-center justify-center border-none bg-transparent p-0 text-left sm:inline-block sm:w-auto"
       >
         {children}
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-6">
-            <div className="flex justify-between items-center">
-              <h3 className="text-xl font-bold text-slate-800 dark:text-white">Editar Dados do Casamento</h3>
-              <button 
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/50 p-3 backdrop-blur-sm sm:p-4 animate-fade-in">
+          <div className="my-auto max-h-[90dvh] w-full max-w-md min-w-0 space-y-4 overflow-y-auto rounded-3xl border border-slate-100 bg-white p-4 shadow-2xl dark:border-slate-800 dark:bg-slate-900 sm:space-y-6 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-lg font-bold text-slate-800 dark:text-white sm:text-xl">
+                Editar Dados do Casamento
+              </h3>
+              <button
                 type="button"
-                onClick={() => setIsOpen(false)} 
-                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 transition-colors cursor-pointer"
+                onClick={() => setIsOpen(false)}
+                aria-label="Fechar modal"
+                className="shrink-0 cursor-pointer rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <X size={20} />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="edit-bride-input" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Noiva</label>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label
+                    htmlFor="edit-bride-input"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                  >
+                    Noiva
+                  </label>
                   <div className="relative">
-                    <Heart className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                    <input 
+                    <Heart
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      size={16}
+                    />
+                    <input
                       id="edit-bride-input"
-                      type="text" 
+                      type="text"
                       required
                       value={bride}
                       onChange={(e) => setBride(e.target.value)}
-                      className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm focus:outline-none focus:border-rose-500 text-slate-800 dark:text-white"
+                      className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                 </div>
-                <div>
-                  <label htmlFor="edit-groom-input" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Noivo</label>
+                <div className="min-w-0">
+                  <label
+                    htmlFor="edit-groom-input"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                  >
+                    Noivo
+                  </label>
                   <div className="relative">
-                    <Heart className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-                    <input 
+                    <Heart
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      size={16}
+                    />
+                    <input
                       id="edit-groom-input"
-                      type="text" 
+                      type="text"
                       required
                       value={groom}
                       onChange={(e) => setGroom(e.target.value)}
-                      className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm focus:outline-none focus:border-rose-500 text-slate-800 dark:text-white"
+                      className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                     />
                   </div>
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="edit-date-input" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Data do Casamento</label>
+              <div className="min-w-0">
+                <label
+                  htmlFor="edit-date-input"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                >
+                  Data do Casamento
+                </label>
                 <div className="relative">
-                  <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                  <input 
+                  <Calendar
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
+                  <input
                     id="edit-date-input"
-                    type="date" 
+                    type="date"
                     required
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm focus:outline-none focus:border-rose-500 text-slate-800 dark:text-white"
+                    className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="edit-venue-input" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Local / Cidade</label>
+              <div className="min-w-0">
+                <label
+                  htmlFor="edit-venue-input"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                >
+                  Local / Cidade
+                </label>
                 <div className="relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                  <input 
+                  <MapPin
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
+                  <input
                     id="edit-venue-input"
-                    type="text" 
+                    type="text"
                     required
                     value={venue}
                     onChange={(e) => setVenue(e.target.value)}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm focus:outline-none focus:border-rose-500 text-slate-800 dark:text-white"
+                    className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
               </div>
 
-              <div>
-                <label htmlFor="edit-budget-input" className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Orçamento Total (R$)</label>
+              <div className="min-w-0">
+                <label
+                  htmlFor="edit-budget-input"
+                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                >
+                  Orçamento Total (R$)
+                </label>
                 <div className="relative">
-                  <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                  <input 
+                  <DollarSign
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    size={18}
+                  />
+                  <input
                     id="edit-budget-input"
-                    type="number" 
+                    type="number"
                     step="0.01"
                     required
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full pl-11 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm focus:outline-none focus:border-rose-500 text-slate-800 dark:text-white"
+                    className="w-full min-w-0 rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm text-slate-800 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   />
                 </div>
               </div>
 
-              <div className="pt-4 flex gap-3 justify-end">
-                <button 
-                  type="button" 
+              <div className="flex flex-col-reverse gap-2.5 pt-4 sm:flex-row sm:justify-end sm:gap-3">
+                <button
+                  type="button"
                   onClick={() => setIsOpen(false)}
-                  className="px-5 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                  className="w-full cursor-pointer rounded-2xl border border-slate-200 px-5 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 sm:w-auto"
                 >
                   Cancelar
                 </button>
-                <button 
+                <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition-all cursor-pointer"
+                  className="w-full cursor-pointer rounded-2xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition-all hover:bg-rose-700 sm:w-auto"
                 >
                   Salvar Alterações
                 </button>

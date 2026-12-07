@@ -36,12 +36,17 @@ export const NewExpenseDialog: React.FC<NewExpenseDialogProps> = ({ isOpen, onCl
         ? { id: selectedVendor.id, name: selectedVendor.name, category: selectedVendor.category }
         : null,
     });
-    setValues({ ...EMPTY_EXPENSE_FORM, category: values.category });
+    setValues({ ...EMPTY_EXPENSE_FORM, category });
     onClose();
   };
 
   return (
-    <ExpenseDialogShell title="Nova Despesa" submitLabel="Salvar Despesa" onClose={onClose} onSubmit={handleSubmit}>
+    <ExpenseDialogShell
+      title="Nova Despesa"
+      submitLabel="Salvar Despesa"
+      onClose={onClose}
+      onSubmit={handleSubmit}
+    >
       <ExpenseFormFields
         idPrefix="new-expense"
         values={{ ...values, category }}

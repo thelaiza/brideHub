@@ -65,7 +65,19 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -74,6 +86,11 @@
       radial-gradient(at 10% 0%, color-mix(in oklch, var(--blush) 60%, transparent) 0px, transparent 50%),
       radial-gradient(at 90% 100%, color-mix(in oklch, var(--sage) 30%, transparent) 0px, transparent 50%);
     min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
   }
-  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
 }

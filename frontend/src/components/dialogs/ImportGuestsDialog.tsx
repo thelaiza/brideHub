@@ -310,15 +310,17 @@ export const ImportGuestsDialog: React.FC<Props> = ({ isOpen, onClose, onImportS
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-      <div className="bg-card w-full max-w-md p-6 rounded-3xl border border-border shadow-xl space-y-6">
-        <div className="flex justify-between items-center">
-          <h3 className="text-xl font-bold font-display text-foreground">Importar Convidados</h3>
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-3 backdrop-blur-sm sm:p-4 animate-fade-in">
+      <div className="my-auto max-h-[90dvh] w-full max-w-md min-w-0 space-y-4 overflow-y-auto rounded-3xl border border-border bg-card p-4 shadow-xl sm:space-y-6 sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">
+            Importar Convidados
+          </h3>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fechar modal"
-            className="p-1.5 rounded-xl text-muted-foreground hover:bg-muted transition cursor-pointer"
+            className="shrink-0 cursor-pointer rounded-xl p-1.5 text-muted-foreground transition hover:bg-muted"
           >
             <X size={18} />
           </button>
@@ -333,7 +335,7 @@ export const ImportGuestsDialog: React.FC<Props> = ({ isOpen, onClose, onImportS
           <button
             type="button"
             onClick={downloadTemplate}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
           >
             <Download size={14} /> Baixar modelo de planilha CSV
           </button>
@@ -347,12 +349,12 @@ export const ImportGuestsDialog: React.FC<Props> = ({ isOpen, onClose, onImportS
           onChange={handleFileChange}
         />
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-border">
+        <div className="flex flex-col-reverse gap-2.5 border-t border-border pt-4 sm:flex-row sm:justify-end sm:gap-3">
           <button
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="px-5 py-2.5 rounded-2xl text-sm font-semibold border border-border text-foreground hover:bg-muted transition cursor-pointer"
+            className="w-full cursor-pointer rounded-2xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted sm:w-auto"
           >
             Cancelar
           </button>
@@ -360,7 +362,7 @@ export const ImportGuestsDialog: React.FC<Props> = ({ isOpen, onClose, onImportS
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={submitting}
-            className="px-5 py-2.5 rounded-2xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 transition shadow-md shadow-primary/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-md shadow-primary/20 transition hover:bg-primary/90 disabled:opacity-50 sm:w-auto"
           >
             <Upload size={16} /> {submitting ? 'Importando...' : 'Selecionar arquivo'}
           </button>

@@ -115,7 +115,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           setErrorMessage('');
           setInfoMessage('');
         }}
-        className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline cursor-pointer bg-transparent border-0 p-0"
+        className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-0 font-semibold text-primary hover:underline"
       >
         <ArrowLeft size={14} />
         Voltar para o login
@@ -131,7 +131,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             setIsRegistering(false);
             setErrorMessage('');
           }}
-          className="font-semibold text-primary hover:underline cursor-pointer bg-transparent border-0 p-0"
+          className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-primary hover:underline"
         >
           Fazer login
         </button>
@@ -147,7 +147,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             setIsRegistering(true);
             setErrorMessage('');
           }}
-          className="font-semibold text-primary hover:underline cursor-pointer bg-transparent border-0 p-0"
+          className="cursor-pointer border-0 bg-transparent p-0 font-semibold text-primary hover:underline"
         >
           Criar conta gratuita
         </button>
@@ -157,40 +157,40 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center p-4"
+      className="flex min-h-dvh w-full min-w-0 items-center justify-center p-4"
       style={{
         background: 'linear-gradient(135deg, oklch(0.97 0.02 15), oklch(0.93 0.04 30))',
       }}
     >
-      <div className="bg-card/80 backdrop-blur-xl border border-border/60 shadow-2xl rounded-3xl w-full max-w-md p-8 sm:p-10 space-y-8 animate-fade-in">
-        <div className="text-center space-y-3">
+      <div className="w-full max-w-md min-w-0 space-y-6 rounded-3xl border border-border/60 bg-card/80 p-6 shadow-2xl backdrop-blur-xl sm:space-y-8 sm:p-10 animate-fade-in">
+        <div className="space-y-3 text-center">
           <img
             src={logoBrideHub}
             alt="BrideHub Logo"
-            className="mx-auto size-16 object-contain"
+            className="mx-auto size-14 object-contain sm:size-16"
           />
-          <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">BrideHub</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">BrideHub</h1>
           <div className="space-y-1">
-            <h2 className="text-xl font-semibold text-foreground font-display">{headingTitle}</h2>
+            <h2 className="font-display text-xl font-semibold text-foreground">{headingTitle}</h2>
             <p className="text-xs text-muted-foreground">{headingSubtitle}</p>
           </div>
         </div>
 
         {errorMessage && (
-          <div className="p-3 text-xs text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl text-center">
+          <div className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-center text-xs text-red-500">
             {errorMessage}
           </div>
         )}
 
         {infoMessage && (
-          <div className="p-3 text-xs text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-center">
+          <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-center text-xs text-emerald-700">
             {infoMessage}
           </div>
         )}
 
         {!isForgotPassword && (
           <>
-            <div className="flex justify-center w-full">
+            <div className="flex w-full max-w-full justify-center overflow-hidden">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={() => {
@@ -199,7 +199,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 useOneTap={false}
                 theme="outline"
                 shape="pill"
-                width="100%"
+                width="300"
               />
             </div>
 
@@ -207,7 +207,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-border" />
               </div>
-              <span className="relative px-3 text-xs text-muted-foreground bg-card uppercase tracking-widest">
+              <span className="relative bg-card px-3 text-xs uppercase tracking-widest text-muted-foreground">
                 ou
               </span>
             </div>
@@ -219,12 +219,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
             <div className="space-y-1.5">
               <label
                 htmlFor="register-name"
-                className="text-xs font-semibold text-muted-foreground uppercase tracking-wider"
+                className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
               >
                 Nome Completo / Noivos
               </label>
               <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+                <User
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={16}
+                />
                 <input
                   id="register-name"
                   type="text"
@@ -232,7 +235,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ex: Laíza & Marcos"
-                  className="w-full pl-11 pr-4 py-3 bg-muted/50 border border-border rounded-2xl text-sm text-foreground focus:outline-none focus:border-ring transition-colors"
+                  className="w-full rounded-2xl border border-border bg-muted/50 py-3 pl-11 pr-4 text-sm text-foreground transition-colors focus:border-ring focus:outline-none"
                 />
               </div>
             </div>
@@ -241,12 +244,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           <div className="space-y-1.5">
             <label
               htmlFor="login-email"
-              className="text-xs font-semibold text-muted-foreground uppercase tracking-wider"
+              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               E-mail
             </label>
             <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+              <Mail
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={16}
+              />
               <input
                 id="login-email"
                 type="email"
@@ -254,17 +260,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="voce@email.com"
-                className="w-full pl-11 pr-4 py-3 bg-muted/50 border border-border rounded-2xl text-sm text-foreground focus:outline-none focus:border-ring transition-colors"
+                className="w-full rounded-2xl border border-border bg-muted/50 py-3 pl-11 pr-4 text-sm text-foreground transition-colors focus:border-ring focus:outline-none"
               />
             </div>
           </div>
 
           {!isForgotPassword && (
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <label
                   htmlFor="login-password"
-                  className="text-xs font-semibold text-muted-foreground uppercase tracking-wider"
+                  className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
                 >
                   Senha
                 </label>
@@ -276,14 +282,17 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                       setErrorMessage('');
                       setInfoMessage('');
                     }}
-                    className="text-xs font-medium text-primary hover:underline cursor-pointer bg-transparent border-0 p-0"
+                    className="cursor-pointer border-0 bg-transparent p-0 text-xs font-medium text-primary hover:underline"
                   >
                     Esqueci minha senha
                   </button>
                 )}
               </div>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+                <Lock
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  size={16}
+                />
                 <input
                   id="login-password"
                   type="password"
@@ -291,7 +300,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-3 bg-muted/50 border border-border rounded-2xl text-sm text-foreground focus:outline-none focus:border-ring transition-colors"
+                  className="w-full rounded-2xl border border-border bg-muted/50 py-3 pl-11 pr-4 text-sm text-foreground transition-colors focus:border-ring focus:outline-none"
                 />
               </div>
             </div>
@@ -300,13 +309,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-4 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-2xl shadow-lg shadow-primary/20 transition-all cursor-pointer mt-2 disabled:opacity-50"
+            className="mt-2 w-full cursor-pointer rounded-2xl bg-primary px-4 py-3.5 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 disabled:opacity-50"
           >
             {loading ? 'Processando...' : submitLabel}
           </button>
         </form>
 
-        <div className="text-center text-xs text-muted-foreground pt-2">{footerContent}</div>
+        <div className="pt-2 text-center text-xs text-muted-foreground">{footerContent}</div>
       </div>
     </div>
   );

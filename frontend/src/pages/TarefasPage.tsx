@@ -13,12 +13,6 @@ const getStatusColorClass = (status: Task['status']): string => {
   return 'text-amber-600 font-medium';
 };
 
-const getStatusLabel = (status: Task['status']): string => {
-  if (status === 'done') return 'Concluído';
-  if (status === 'doing') return 'Em andamento';
-  return 'Pendente';
-};
-
 export const TarefasPage: React.FC = () => {
   const [isTaskOpen, setIsTaskOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -81,20 +75,15 @@ export const TarefasPage: React.FC = () => {
     }
   };
 
-  const handleDropTask = async (targetStatus: TaskStatus, e: React.DragEvent) => {
-    e.preventDefault();
-    const taskId = e.dataTransfer.getData('text/plain');
-    if (!taskId) return;
-
+  const updateTaskStatus = async (taskId: string, targetStatus: TaskStatus) => {
     const task = tasks.find((t) => t.id === taskId);
     if (!task || task.status === targetStatus) return;
 
     const isCompleted = targetStatus === 'done';
 
-    const updatedTasks = tasks.map((t) =>
-      t.id === taskId ? { ...t, status: targetStatus, completed: isCompleted } : t
+    setTasks((prev) =>
+      prev.map((t) => (t.id === taskId ? { ...t, status: targetStatus, completed: isCompleted } : t))
     );
-    setTasks(updatedTasks);
 
     try {
       await api.patch(`/api/tasks/${taskId}`, {
@@ -107,10 +96,16 @@ export const TarefasPage: React.FC = () => {
     }
   };
 
+  const handleDropTask = async (targetStatus: TaskStatus, e: React.DragEvent) => {
+    e.preventDefault();
+    const taskId = e.dataTransfer.getData('text/plain');
+    if (!taskId) return;
+    await updateTaskStatus(taskId, targetStatus);
+  };
+
   const renderTaskCard = (task: Task) => {
     const isMenuOpen = activeMenuId === task.id;
     const statusColorClass = getStatusColorClass(task.status);
-    const statusLabel = getStatusLabel(task.status);
 
     return (
       <div
@@ -119,14 +114,14 @@ export const TarefasPage: React.FC = () => {
         onDragStart={(e) => {
           e.dataTransfer.setData('text/plain', task.id);
         }}
-        className="bg-card p-4 rounded-2xl border border-border shadow-sm space-y-2 relative hover:border-ring transition-colors cursor-grab active:cursor-grabbing"
+        className="relative min-w-0 cursor-grab space-y-2 rounded-2xl border border-border bg-card p-3.5 shadow-sm transition-colors hover:border-ring active:cursor-grabbing sm:p-4"
       >
-        <div className="flex justify-between items-start">
-          <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
+        <div className="flex items-start justify-between gap-2">
+          <span className="truncate rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
             {task.category || 'Geral'}
           </span>
 
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={(e) => {
@@ -134,13 +129,13 @@ export const TarefasPage: React.FC = () => {
                 setActiveMenuId(isMenuOpen ? null : task.id);
               }}
               aria-label="Ações da tarefa"
-              className="p-1 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <MoreVertical size={16} />
             </button>
 
             {isMenuOpen && (
-              <div className="absolute right-0 top-7 w-36 bg-card border border-border rounded-xl shadow-xl z-20 py-1.5 animate-fade-in">
+              <div className="absolute right-0 top-7 z-20 w-36 rounded-xl border border-border bg-card py-1.5 shadow-xl animate-fade-in">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -148,7 +143,7 @@ export const TarefasPage: React.FC = () => {
                     setEditingTask(task);
                     setActiveMenuId(null);
                   }}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer text-left"
+                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   <Edit2 size={14} className="text-muted-foreground" />
                   Editar tarefa
@@ -158,7 +153,7 @@ export const TarefasPage: React.FC = () => {
                   onClick={(e) => {
                     void handleDeleteTask(task.id, e);
                   }}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left"
+                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-xs font-medium text-rose-600 transition-colors hover:bg-rose-50"
                 >
                   <Trash2 size={14} />
                   Excluir tarefa
@@ -169,69 +164,87 @@ export const TarefasPage: React.FC = () => {
         </div>
 
         <p
-          className={`text-sm font-semibold text-foreground ${
-            task.status === 'done' ? 'line-through text-muted-foreground' : ''
+          className={`break-words text-sm font-semibold text-foreground ${
+            task.status === 'done' ? 'text-muted-foreground line-through' : ''
           }`}
         >
           {task.title}
         </p>
 
-        <div className="flex justify-between items-center text-xs text-muted-foreground pt-2 border-t border-border">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2 text-xs text-muted-foreground">
           <span>
             Vencimento:{' '}
             {task.dueDate
               ? new Date(`${task.dueDate.split('T')[0]}T00:00:00`).toLocaleDateString('pt-BR')
               : 'Sem data'}
           </span>
-          <span className={statusColorClass}>{statusLabel}</span>
+          <select
+            aria-label={`Status da tarefa ${task.title}`}
+            value={task.status}
+            onChange={(e) => {
+              void updateTaskStatus(task.id, e.target.value as TaskStatus);
+            }}
+            onClick={(e) => e.stopPropagation()}
+            className={`cursor-pointer rounded-lg border border-border bg-muted/60 px-2 py-1 text-xs focus:border-ring focus:outline-none ${statusColorClass}`}
+          >
+            <option value="todo" className="bg-card text-amber-600">
+              Pendente
+            </option>
+            <option value="doing" className="bg-card text-blue-600">
+              Em andamento
+            </option>
+            <option value="done" className="bg-card text-emerald-600">
+              Concluído
+            </option>
+          </select>
         </div>
       </div>
     );
   };
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <h3 className="text-2xl font-bold tracking-tight text-foreground font-display">
+    <div className="min-w-0 space-y-5 sm:space-y-8 animate-fade-in">
+      <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl font-bold tracking-tight text-foreground">
             Quadro de Tarefas
           </h3>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="mt-1 text-sm text-muted-foreground">
             Organize o fluxo de preparativos do casamento por etapas e prioridades.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setIsTaskOpen(true)}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold px-5 py-3 rounded-2xl shadow-lg shadow-primary/20 flex items-center gap-2 transition-all cursor-pointer"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 sm:w-auto"
         >
           <Plus size={18} /> Nova Tarefa
         </button>
       </div>
 
       {loading ? (
-        <div className="py-12 text-center text-muted-foreground">Carregando tarefas...</div>
+        <div className="py-12 text-center text-sm text-muted-foreground">Carregando tarefas...</div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:gap-6 md:grid-cols-3">
           <div
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               void handleDropTask('todo', e);
             }}
-            className="bg-muted/70 p-4 rounded-3xl border border-border space-y-4 min-h-[350px]"
+            className="min-h-[260px] min-w-0 space-y-4 rounded-3xl border border-border bg-muted/70 p-3.5 sm:min-h-[350px] sm:p-4"
           >
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-2">
-                <Clock size={18} className="text-amber-500" />
-                <h4 className="font-bold text-foreground text-sm">Pendentes</h4>
+                <Clock size={18} className="shrink-0 text-amber-500" />
+                <h4 className="text-sm font-bold text-foreground">Pendentes</h4>
               </div>
-              <span className="w-6 h-6 rounded-full bg-muted text-foreground flex items-center justify-center text-xs font-bold">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground">
                 {tasks.filter((t) => t.status === 'todo').length}
               </span>
             </div>
             <div className="space-y-3">
               {tasks.filter((t) => t.status === 'todo').length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-4">
+                <p className="py-4 text-center text-xs text-muted-foreground">
                   Nenhuma tarefa pendente.
                 </p>
               ) : (
@@ -245,20 +258,20 @@ export const TarefasPage: React.FC = () => {
             onDrop={(e) => {
               void handleDropTask('doing', e);
             }}
-            className="bg-muted/70 p-4 rounded-3xl border border-border space-y-4 min-h-[350px]"
+            className="min-h-[260px] min-w-0 space-y-4 rounded-3xl border border-border bg-muted/70 p-3.5 sm:min-h-[350px] sm:p-4"
           >
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-2">
-                <AlertCircle size={18} className="text-rose-500" />
-                <h4 className="font-bold text-foreground text-sm">Em Andamento</h4>
+                <AlertCircle size={18} className="shrink-0 text-rose-500" />
+                <h4 className="text-sm font-bold text-foreground">Em Andamento</h4>
               </div>
-              <span className="w-6 h-6 rounded-full bg-muted text-foreground flex items-center justify-center text-xs font-bold">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground">
                 {tasks.filter((t) => t.status === 'doing').length}
               </span>
             </div>
             <div className="space-y-3">
               {tasks.filter((t) => t.status === 'doing').length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-4">
+                <p className="py-4 text-center text-xs text-muted-foreground">
                   Nenhuma tarefa em andamento.
                 </p>
               ) : (
@@ -272,20 +285,20 @@ export const TarefasPage: React.FC = () => {
             onDrop={(e) => {
               void handleDropTask('done', e);
             }}
-            className="bg-muted/70 p-4 rounded-3xl border border-border space-y-4 min-h-[350px]"
+            className="min-h-[260px] min-w-0 space-y-4 rounded-3xl border border-border bg-muted/70 p-3.5 sm:min-h-[350px] sm:p-4"
           >
             <div className="flex items-center justify-between px-2">
               <div className="flex items-center gap-2">
-                <CheckSquare size={18} className="text-emerald-500" />
-                <h4 className="font-bold text-foreground text-sm">Concluído</h4>
+                <CheckSquare size={18} className="shrink-0 text-emerald-500" />
+                <h4 className="text-sm font-bold text-foreground">Concluído</h4>
               </div>
-              <span className="w-6 h-6 rounded-full bg-muted text-foreground flex items-center justify-center text-xs font-bold">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-foreground">
                 {tasks.filter((t) => t.status === 'done').length}
               </span>
             </div>
             <div className="space-y-3">
               {tasks.filter((t) => t.status === 'done').length === 0 ? (
-                <p className="text-xs text-muted-foreground text-center py-4">
+                <p className="py-4 text-center text-xs text-muted-foreground">
                   Nenhuma tarefa concluída.
                 </p>
               ) : (
